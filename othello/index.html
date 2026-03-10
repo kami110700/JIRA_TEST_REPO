@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オセロ (Othello)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>オセロ</h1>
+
+    <div id="scoreboard">
+      <div class="score-box" id="black-score-box">
+        <div class="score-disc black"></div>
+        <span class="score-label">黒</span>
+        <span class="score-value" id="black-score">2</span>
+      </div>
+      <div id="status-message">あなたの番 (黒)</div>
+      <div class="score-box" id="white-score-box">
+        <div class="score-disc white"></div>
+        <span class="score-label">白</span>
+        <span class="score-value" id="white-score">2</span>
+      </div>
+    </div>
+
+    <div id="board-container">
+      <div id="board"></div>
+    </div>
+
+    <div id="controls">
+      <div class="control-row">
+        <label for="mode-select">対戦モード:</label>
+        <select id="mode-select">
+          <option value="pvp">人 vs 人</option>
+          <option value="pvc" selected>人 vs CPU</option>
+          <option value="cvp">CPU vs 人</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <label for="difficulty-select">難易度:</label>
+        <select id="difficulty-select">
+          <option value="easy">やさしい</option>
+          <option value="normal" selected>ふつう</option>
+          <option value="hard">むずかしい</option>
+        </select>
+      </div>
+      <button id="restart-btn">最初からやり直す</button>
+    </div>
+
+    <div id="hint-text">有効な手がない場合はパスとなります</div>
+  </div>
+
+  <div id="modal" class="hidden">
+    <div id="modal-content">
+      <div id="modal-title"></div>
+      <div id="modal-body"></div>
+      <button id="modal-btn">もう一度プレイ</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
